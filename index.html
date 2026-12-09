@@ -134,6 +134,12 @@ footer .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #src{display:none;flex-basis:100%;margin-top:8px}#src.on{display:block}#src ul{margin:6px 0;padding-left:18px}#src a{color:var(--acc2)}
 .warnc{color:var(--bad)}.note.rec{color:var(--ink)}.note.rec b{margin-right:6px}
 #inapp{background:var(--badbg);color:var(--ink);font-size:14px;padding:10px 16px;text-align:center;border-bottom:1px solid var(--line)}#inapp a{color:var(--acc);font-weight:700;margin-left:6px}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.gcard h5{margin:0 0 6px;font:700 17px var(--serif)}.gcard h5 span{color:var(--mute);font-weight:400;font-size:14px;margin-left:4px}
+.gcard p{margin:5px 0;font-size:14.5px;line-height:1.5;padding-left:3.1em;position:relative}
+.gcard p>b{position:absolute;left:0;top:1px;color:var(--mute);font-size:12.5px}.gcard p.g>b{color:var(--ok)}.gcard p.b>b{color:var(--bad)}
+.gcard small,.lessonv td small,.lessonv li small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){
@@ -148,7 +154,7 @@ footer .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   footer .link{padding:9px 6px}
   .readgrid aside{position:static;max-height:none}.mirror{max-width:240px;margin:0 auto}
   .gallery,.gallery.n5{grid-template-columns:repeat(2,1fr)}.gallery.n3{grid-template-columns:repeat(3,1fr)}
-  .lessonv{padding:18px 16px}table{font-size:13.5px}
+  .lessonv{padding:18px 16px}table{font-size:13.5px}.gcards{grid-template-columns:1fr}
 }
 /* 손가락으로 쓰는 기기: 단축키 표시는 숨기고, 누르는 곳은 크게 */
 @media(pointer:coarse){kbd{display:none}.opt{padding:13px 14px}.chip{padding:8px 14px}.link{padding:9px 6px}.skip{padding:10px 16px}}

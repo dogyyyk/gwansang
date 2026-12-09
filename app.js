@@ -107,17 +107,17 @@
   const face = (over) => Object.assign(baseFace(), over);
 
   // 1과: 순서와 마음가짐
-  reg('order:first', 'order', 'mcq', () => ({ prompt: '원문이 얼굴을 볼 때 정해 둔 순서는?', options: opts('오악을 먼저 보고, 다음에 삼정을 가린다', ['십이궁을 차례로 본 뒤 오악을 본다', '점과 흉터부터 찾는다', '입을 먼저 보고 귀를 본다']), explain: cite('先觀五嶽 次辨三停盈滿', '큰 틀에서 작은 부위로 내려갑니다.', SRC.gung) }));
-  reg('order:simjeon', 'order', 'mcq', () => ({ prompt: '"未觀相貌 先看心田"의 뜻은?', options: opts('얼굴을 보기 전에 마음밭을 먼저 보라', ['얼굴을 보면 마음밭이 다 드러난다', '마음은 볼 수 없으니 얼굴만 보라', '상이 좋으면 마음도 좋다']), explain: cite('未觀相貌 先看心田', '상보다 마음을 앞에 둡니다.', SRC.sim) }));
-  reg('order:simsaeng', 'order', 'mcq', () => ({ prompt: '"有心無相 相逐心生"이 말하는 것은?', options: opts('상이 모자라도 마음이 있으면 상이 마음을 따라 생긴다', ['마음이 있어도 상이 없으면 소용없다', '상은 타고나는 것이라 바뀌지 않는다', '마음과 상은 서로 관계가 없다']), explain: cite('有心無相 相逐心生 · 有相無心 相隨心滅', '상은 마음을 따라 생기고 사라진다는 뜻입니다.', SRC.sim) }));
-  reg('order:lr', 'order', 'mcq', () => ({ prompt: '책에 "왼쪽 관골"이라고 적혀 있습니다. 마주 앉은 사람 얼굴에서는 어디일까요?', options: opts('내 눈에 오른쪽으로 보이는 광대', ['내 눈에 왼쪽으로 보이는 광대', '양쪽 광대 모두', '코 옆 콧방울']), explain: '책의 좌우는 그 사람 기준입니다. 마주 보면 반대로 보입니다.' }));
-  reg('order:namjwa', 'order', 'mcq', () => ({ prompt: '나이 자리(유년)를 볼 때 원문의 좌우 원칙은?', options: opts('남자는 왼쪽, 여자는 오른쪽', ['남자는 오른쪽, 여자는 왼쪽', '남녀 모두 왼쪽', '좌우를 가리지 않는다']), explain: cite('欲識流年運氣行 男左女右各分明', '', SRC.yun) }));
+  reg('order:first', 'order', 'mcq', () => ({ prompt: '원문이 얼굴을 볼 때 정해 둔 순서는?', options: opts('오악을 먼저 보고, 다음에 삼정을 가린다', ['십이궁을 차례로 본 뒤 오악을 본다', '점과 흉터부터 찾는다', '입을 먼저 보고 귀를 본다']), explain: cite('先觀五嶽 次辨三停盈滿', '큰 틀에서 작은 부위로 내려갑니다.', SRC.sangmo) }));
+  reg('order:simjeon', 'order', 'mcq', () => ({ prompt: '"未觀相貌 先看心田"의 뜻은?', options: opts('얼굴을 보기 전에 마음밭을 먼저 보라', ['얼굴을 보면 마음밭이 다 드러난다', '마음은 볼 수 없으니 얼굴만 보라', '상이 좋으면 마음도 좋다']), explain: cite('未觀相貌 先看心田', '상보다 마음을 앞에 둡니다.', SRC.sipgwan) }));
+  reg('order:simsaeng', 'order', 'mcq', () => ({ prompt: '"有心無相 相逐心生"이 말하는 것은?', options: opts('마음이 있으면 없던 상도 마음을 따라 생긴다', ['마음이 있어도 상이 없으면 소용없다', '상은 타고나는 것이라 바뀌지 않는다', '마음과 상은 서로 관계가 없다']), explain: cite('有心無相 相逐心生 · 有相無心 相隨心滅', '상은 마음을 따라 생기고 사라진다는 뜻입니다.', SRC.sim) }));
+  reg('order:lr', 'order', 'mcq', () => ({ prompt: '책에 "왼쪽 관골"이라고 적혀 있습니다. 마주 앉은 사람 얼굴에서는 어디일까요?', options: opts('내 눈에 오른쪽으로 보이는 관골(광대)', ['내 눈에 왼쪽으로 보이는 관골(광대)', '양쪽 관골(광대) 모두', '코 옆 콧방울']), explain: '책의 좌우는 그 사람 기준입니다. 마주 보면 반대로 보입니다.' }));
+  reg('order:namjwa', 'order', 'mcq', () => ({ prompt: '나이 자리(유년)를 볼 때 원문의 좌우 원칙은?', options: opts('남자는 왼쪽, 여자는 오른쪽', ['남자는 오른쪽, 여자는 왼쪽', '남녀 모두 왼쪽', '좌우를 가리지 않는다']), explain: cite('欲識流年運氣行 男左女右各分形', '', SRC.yun) }));
 
   // 2과: 삼정
   const SAMB = D.SAMJEONG.map((s) => `${s.from} ~ ${s.to}`).concat(['눈 ~ 입']);
   D.SAMJEONG.forEach((s) => {
     reg('sam:bound:' + s.id, 'samjeong', 'mcq', () => ({ prompt: `${s.name}은 어디서 어디까지인가요?`, options: fixed(SAMB, `${s.from} ~ ${s.to}`), explain: cite('自髮際至眉為上停 眉至準頭為中停 準頭至地閣為下停', '', SRC.samjeong) }));
-    reg('sam:jae:' + s.id, 'samjeong', 'mcq', () => ({ prompt: `삼재(天·人·地)에서 ${s.jaePart}${jo(s.jaePart, '은', '는')} 무엇인가요?`, options: fixed(['天', '人', '地'], s.jae), explain: cite('額為天 鼻為人 頦為地', '이마가 하늘, 코가 사람, 턱이 땅입니다.', SRC.samjeong) }));
+    reg('sam:jae:' + s.id, 'samjeong', 'mcq', () => ({ prompt: `삼재(天·人·地)에서 ${s.jaePart}${jo(s.jaePart, '은', '는')} 무엇인가요?`, options: fixed(D.SAMJEONG.map((x) => `${x.jae} (${x.jaeKo})`), `${s.jae} (${s.jaeKo})`), explain: cite('額為天 … 鼻為人 … 頦為地', '이마가 하늘, 코가 사람, 턱이 땅입니다.', SRC.samjeong) }));
     reg('sam:age:' + s.id, 'samjeong', 'mcq', () => ({ prompt: `유년 자리로 따지면 ${s.name}은 대략 몇 세인가요?`, options: fixed(['1~14세', '15~30세', '31~50세', '51세 이후'], s.age), explain: '귀가 1~14세, 이마가 15~30세, 눈썹에서 코까지가 31~50세, 인중 아래가 51세 이후입니다. ' + `<cite>${SRC.yun}</cite>` }));
   });
   [['up', '상정이 가장 길다'], ['mid', '중정이 가장 길다'], ['low', '하정이 가장 길다'], ['eq', '셋이 고르다']].forEach(([id, label]) => {
@@ -136,7 +136,7 @@
     reg('sadok:name:' + o.id, 'oak', 'mcq', () => ({ prompt: `사독에서 ${o.part}${jo(o.part, '은', '는')} 어느 강인가요?`, options: fixed(D.SADOK.map((x) => `${x.name} ${x.han}`), `${o.name} ${o.han}`), explain: cite('耳為江 目為河 口為淮 鼻為濟', '', SRC.sadok) }));
     reg('sadok:map:' + o.id, 'oak', 'map', () => ({ type: 'map', prompt: `사독의 ${o.name}(${o.han})${jo(o.name, '을', '를')} 눌러 보세요.`, accept: [o.region], label: o.name, explain: cite('耳為江 目為河 口為淮 鼻為濟', `${o.name}(${o.han})${jo(o.name, '은', '는')} ${o.part}입니다.`, SRC.sadok) }));
   });
-  reg('oak:gwangol', 'oak', 'mcq', () => ({ prompt: '원문은 관골(광대)을 무엇의 자리로 읽나요?', options: opts('권세', ['자녀', '수명', '학문']), explain: cite('面上有骨卓起 名為顴骨 主權勢', '', '권632') }));
+  reg('oak:gwangol', 'oak', 'mcq', () => ({ prompt: '원문은 관골(광대)을 무엇의 자리로 읽나요?', options: opts('권세', ['자녀', '수명', '학문']), explain: cite('面上有骨卓起 名為顴骨 主權勢', '얼굴에 우뚝 솟은 뼈를 관골이라 하고, 권세를 맡는다.', SRC.bone) }));
 
   // 4과: 오관
   D.OGWAN.forEach((o) => {
@@ -144,30 +144,30 @@
     reg('ogwan:part:' + o.id, 'ogwan', 'mcq', () => ({ prompt: `${o.name}(${o.han})은 어느 기관인가요?`, options: fixed(D.OGWAN.map((x) => x.part), o.part), explain: `${o.name}은 ${o.part}, ${o.mean}입니다. <cite>${SRC.ogwan}</cite>` }));
     reg('ogwan:map:' + o.id, 'ogwan', 'map', () => ({ type: 'map', prompt: `${o.name}을 눌러 보세요.`, accept: [o.region], label: o.name, explain: `${o.name}(${o.han})은 ${o.part}입니다. <cite>${SRC.ogwan}</cite>` }));
   });
-  reg('ogwan:seong', 'ogwan', 'mcq', () => ({ prompt: '"五官俱成 其貴老終"의 뜻은?', options: opts('오관이 다 제대로 이루어지면 늙도록 귀하다', ['오관 중 하나만 좋아도 평생 귀하다', '오관은 늙을수록 좋아진다', '오관이 크면 귀하다']), explain: cite('一官成十年之貴顯 · 五官俱成 其貴老終', '한 관이 이루어지면 십 년, 다섯이 다 이루어지면 평생입니다.', '권632 · 대통부 인용') }));
+  reg('ogwan:seong', 'ogwan', 'mcq', () => ({ prompt: '"五官俱成 其貴老終"의 뜻은?', options: opts('오관이 다 제대로 이루어지면 늙도록 귀하다', ['오관 중 하나만 좋아도 평생 귀하다', '오관은 늙을수록 좋아진다', '오관이 크면 귀하다']), explain: cite('一官成十年之貴顯 · 五官俱成 其貴老終', '한 관이 이루어지면 십 년의 귀함이 있고, 다섯이 다 이루어지면 늙도록 귀합니다.', SRC.ogwanAll) }));
   reg('ogwan:eye', 'ogwan', 'mcq', () => ({ prompt: '원문이 "감찰관이 이루어졌다"고 한 눈은?', options: opts('가늘고 길며 흑백이 또렷한 눈', ['크고 둥글며 튀어나온 눈', '흰자가 사방으로 드러난 눈', '붉은 핏줄이 선 눈']), explain: cite('細長極寸 乃為監察官成 · 黑白分明', '', SRC.eye) }));
 
   // 5·6과: 십이궁
   D.GUNG.forEach((g) => {
-    const others = D.GUNG.filter((x) => x.id !== g.id);
+    const others = D.GUNG.filter((x) => x.id !== g.id && (g.set !== 'gung1' || x.set === 'gung1')); // 5과 문제에는 아직 안 배운 6과 궁이 보기로 나오지 않게
     reg('gung:topic:' + g.id, g.set, 'mcq', () => ({ prompt: `${g.name}(${g.han})이 맡는 주제는?`, options: opts(g.topic, others.map((x) => x.topic)), explain: `${g.name}은 ${g.loc}, 주제는 ${g.topic}입니다. ` + cite(g.locHan, '', SRC.gung) }));
     reg('gung:which:' + g.id, g.set, 'mcq', () => ({ prompt: `"${g.topic}"${jo(g.topic, '이', '가')} 궁금하면 어느 궁을 보나요?`, options: opts(g.name, others.map((x) => x.name)), explain: `${g.name}(${g.han}), 자리는 ${g.loc}입니다. <cite>${SRC.gung}</cite>` }));
     reg('gung:loc:' + g.id, g.set, 'mcq', () => ({ prompt: `${g.name}의 자리는?`, options: opts(g.loc, others.map((x) => x.loc)), explain: cite(g.locHan, '', SRC.gung) }));
-    if (g.region) reg('gung:map:' + g.id, g.set, 'map', () => ({ type: 'map', prompt: `${g.name}을 눌러 보세요.`, accept: [g.region], label: g.name, explain: `${g.name}은 ${g.loc}입니다. ` + cite(g.locHan, '', SRC.gung) }));
+    if (g.region && !g.noMap) reg('gung:map:' + g.id, g.set, 'map', () => ({ type: 'map', prompt: `${g.name}을 눌러 보세요.`, accept: [g.region], label: g.name, explain: `${g.name}은 ${g.loc}입니다. ` + cite(g.locHan, '', SRC.gung) }));
     if (g.good) reg('gung:good:' + g.id, g.set, 'mcq', () => ({ prompt: `원문이 ${g.name}에서 좋게 본 모습은?`, options: opts(g.good.ko, others.filter((x) => x.good).map((x) => x.good.ko)), explain: cite(g.good.han, g.good.mean + '.', SRC.gung) }));
     if (g.bad && g.id !== 'bokdeok') reg('gung:bad:' + g.id, g.set, 'mcq', () => ({ prompt: `"${g.bad.ko}" — 어느 궁의 흠인가요?`, options: opts(g.name, others.filter((x) => x.region && x.region !== g.region).map((x) => x.name)), explain: cite(g.bad.han, g.bad.mean + '.', SRC.gung) }));
   });
-  [['long', 2, '눈보다 길다 → 좋게 본다', '眉長過目 三四兄弟無刑'], ['short', 0, '눈보다 짧다 → 흠으로 본다', '短促不足 則有分離孤獨']].forEach(([id, v, label, han]) => {
-    reg('see:browlen:' + id, 'gung1', 'see', () => ({ face: face({ browLen: v, brow: 'il' }), prompt: '눈썹 꼬리가 눈꼬리를 넘나요? 형제궁으로 읽어 보세요.', options: fixed(['눈보다 길다 → 좋게 본다', '눈보다 짧다 → 흠으로 본다'], label), explain: cite(han, '', SRC.gung) }));
+  [['long', 2, '눈썹이 눈보다 길다 → 좋게 본다', '眉長過目 三四兄弟無刑'], ['short', 0, '눈썹이 눈보다 짧다 → 흠으로 본다', '短促不足 則有分離孤獨']].forEach(([id, v, label, han]) => {
+    reg('see:browlen:' + id, 'gung1', 'see', () => ({ face: face({ browLen: v, brow: 'il' }), prompt: '눈썹 꼬리가 눈꼬리를 넘나요? 형제궁으로 읽어 보세요.', options: fixed(['눈썹이 눈보다 길다 → 좋게 본다', '눈썹이 눈보다 짧다 → 흠으로 본다'], label), explain: cite(han, '', SRC.gung) }));
   });
-  [['good', { tip: 2, wing: 2, nostril: 0 }, '코끝이 둥글고 콧구멍이 가려졌다 → 재물이 모인다', '截筒懸膽 千倉萬箱'], ['bad', { tip: 0, nostril: 1 }, '콧구멍이 들려 보인다 → 재물이 머물지 않는다', '莫教孔仰 主無隔宿之糧']].forEach(([id, v, label, han]) => {
-    reg('see:nose:' + id, 'gung1', 'see', () => ({ face: face(v), prompt: '코를 재백궁으로 읽어 보세요.', options: fixed(['코끝이 둥글고 콧구멍이 가려졌다 → 재물이 모인다', '콧구멍이 들려 보인다 → 재물이 머물지 않는다'], label), explain: cite(han, '', SRC.gung) }));
+  [['good', { tip: 2, wing: 2, nostril: 0 }, '코끝이 둥글고 콧구멍이 가려졌다 → 재백궁을 좋게 본다', '截筒懸膽 千倉萬箱'], ['bad', { tip: 0, nostril: 1 }, '콧구멍이 들려서 보인다 → 재백궁의 흠', '莫教孔仰 主無隔宿之糧']].forEach(([id, v, label, han]) => {
+    reg('see:nose:' + id, 'gung1', 'see', () => ({ face: face(v), prompt: '코를 재백궁으로 읽어 보세요.', options: fixed(['코끝이 둥글고 콧구멍이 가려졌다 → 재백궁을 좋게 본다', '콧구멍이 들려서 보인다 → 재백궁의 흠'], label), explain: cite(han, '', SRC.gung) }));
   });
   [['wide', 2, '두 눈썹 사이가 트여 있다 → 명궁의 흠이 아니다'], ['narrow', 0, '두 눈썹이 맞붙을 듯하다 → 명궁의 흠']].forEach(([id, v, label]) => {
     reg('see:gap:' + id, 'gung1', 'see', () => ({ face: face({ gap: v, brow: 'il', browThick: 2 }), prompt: '두 눈썹 사이, 명궁을 보세요.', options: fixed(['두 눈썹 사이가 트여 있다 → 명궁의 흠이 아니다', '두 눈썹이 맞붙을 듯하다 → 명궁의 흠'], label), explain: '원문이 명궁에서 꺼린 것은 맞붙은 눈썹입니다. ' + cite('眉交者 身命早傾', '좋게 본 것은 넓이가 아니라 밝음(光明如鏡)입니다.', SRC.gung) }));
   });
-  [['round', 2, '턱이 둥글고 풍만하다 → 따르는 사람이 많다', '頦圓豐滿 侍立成群'], ['point', 0, '턱끝이 뾰족하다 → 노복궁의 흠', '地閣尖斜 受恩深而反成怨恨']].forEach(([id, v, label, han]) => {
-    reg('see:chin:' + id, 'gung2', 'see', () => ({ face: face({ chin: v }), prompt: '턱(지각)을 노복궁으로 읽어 보세요.', options: fixed(['턱이 둥글고 풍만하다 → 따르는 사람이 많다', '턱끝이 뾰족하다 → 노복궁의 흠'], label), explain: cite(han, '', SRC.gung) }));
+  [['round', 2, '턱이 둥글고 풍만하다 → 따르는 사람이 무리를 이룬다', '頦圓豐滿 侍立成群'], ['point', 0, '턱끝(지각)이 뾰족하다 → 노복궁의 흠', '地閣尖斜 受恩深而反成怨恨']].forEach(([id, v, label, han]) => {
+    reg('see:chin:' + id, 'gung2', 'see', () => ({ face: face({ chin: v }), prompt: '턱(지각)을 노복궁으로 읽어 보세요.', options: fixed(['턱이 둥글고 풍만하다 → 따르는 사람이 무리를 이룬다', '턱끝(지각)이 뾰족하다 → 노복궁의 흠'], label), explain: cite(han, '', SRC.gung) }));
   });
   [['a', { fore: 0, chin: 2 }, '턱은 둥근데 이마가 좁다 → 고생이 초년에 있다', '頦圓額窄 須知苦在初年'], ['b', { fore: 2, chin: 0 }, '이마는 넓은데 턱이 뾰족하다 → 말년이 막힌다', '額闊頤尖 迍否還從晚景']].forEach(([id, v, label, han]) => {
     reg('see:bokdeok:' + id, 'gung2', 'see', () => ({ face: face(v), prompt: '이마와 턱을 한 쌍으로 견줘 복덕궁을 읽어 보세요.', options: fixed(['턱은 둥근데 이마가 좁다 → 고생이 초년에 있다', '이마는 넓은데 턱이 뾰족하다 → 말년이 막힌다'], label), explain: cite(han, '', SRC.gung) }));
@@ -189,38 +189,40 @@
   });
   reg('shape:injung', 'shape', 'mcq', () => ({ prompt: '원문이 장수로 읽은 인중은?', options: opts('깊고 긴 인중', ['얕고 짧은 인중', '비뚤어진 인중', '위가 넓고 아래가 좁은 인중']), explain: cite('深而長者長壽 · 上狹下廣者多子孫', '깊고 길면 장수, 위가 좁고 아래가 넓으면 자손이 많다.', SRC.injung) }));
   reg('shape:earwhite', 'shape', 'mcq', () => ({ prompt: '"耳白過面"은 어떤 귀이고, 어떻게 읽나요?', options: opts('귀가 얼굴보다 희다 → 이름이 널리 난다', ['귀가 얼굴보다 크다 → 재물이 많다', '귀가 얼굴보다 붉다 → 성미가 급하다', '귀가 얼굴보다 높다 → 수명이 길다']), explain: cite('耳白過面 名聞天下', '', SRC.ear) }));
-  reg('shape:sabaek', 'shape', 'mcq', () => ({ prompt: '사백안(四白眼)은 어떤 눈인가요?', options: opts('눈동자 둘레 사방으로 흰자가 드러난 눈', ['눈동자가 네 개로 보이는 눈', '흰자가 전혀 보이지 않는 눈', '네모난 눈']), explain: cite('目露四白', '원문이 꺼리는 눈입니다.', SRC.eye) }));
+  reg('shape:sabaek', 'shape', 'mcq', () => ({ prompt: '사백안(四白眼)은 어떤 눈인가요?', options: opts('눈동자 둘레 사방으로 흰자가 드러난 눈', ['눈동자가 네 개로 보이는 눈', '흰자가 전혀 보이지 않는 눈', '네모난 눈']), explain: cite('目露四白', '원문이 꺼리는 눈입니다.', SRC.eye4) }));
   // 한 군데만 다른 두 얼굴: 관찰 훈련
   const DIFF = [
-    ['눈썹', (p) => { p.brow = 'geom'; }, '오른쪽 눈썹이 칼처럼 치솟았습니다(검미).'],
-    ['눈', (p) => { p.eyeLong = 1; }, '눈이 가늘고 길어졌습니다(細長).'],
-    ['코', (p) => { p.tip = 2; p.wing = 2; }, '코끝과 콧방울이 두툼해졌습니다.'],
-    ['입', (p) => { p.corner = 1; }, '입꼬리가 올라갔습니다(앙월구).'],
-    ['귀', (p) => { p.lobe = 2; p.earH = 1; }, '귀가 높아지고 귓불이 두툼해졌습니다.'],
-    ['턱', (p) => { p.chin = 2; }, '턱이 둥글고 풍만해졌습니다.'],
+    ['눈썹', (p) => { p.brow = 'geom'; }, '오른쪽 얼굴은 눈썹이 칼처럼 치솟았습니다(검미).'],
+    ['눈', (p) => { p.eyeLong = 1; }, '오른쪽 얼굴은 눈이 가늘고 깁니다(細長).'],
+    ['코', (p) => { p.tip = 2; p.wing = 2; }, '오른쪽 얼굴은 코끝과 콧방울이 두툼합니다.'],
+    ['입', (p) => { p.corner = 1; }, '오른쪽 얼굴은 입꼬리가 올라갔습니다(앙월구).'],
+    ['귀', (p) => { p.lobe = 2; p.earH = 1; }, '오른쪽 얼굴은 귀가 높고 귓불이 두툼합니다.'],
+    ['턱', (p) => { p.chin = 2; }, '오른쪽 얼굴은 턱이 둥글고 풍만합니다.'],
   ];
   DIFF.forEach(([name, fn, ex], i) => {
     reg('pair:diff:' + i, 'shape', 'pair', () => {
       const a = { brow: 'il', browThick: pick([1, 2]), eye: 1, eyeTilt: 0, wing: 1, mouth: pick([1, 2]), lip: pick([0, 1]) };
       const b = Object.assign({}, a); fn(b);
       const flip = rnd(2) === 1;
-      return { faces: flip ? [b, a] : [a, b], prompt: '두 얼굴은 한 군데만 다릅니다. 어디일까요?', options: fixed(DIFF.map((d) => d[0]), name), explain: ex.replace('오른쪽 ', flip ? '왼쪽 ' : '오른쪽 ') };
+      return { faces: flip ? [b, a] : [a, b], prompt: '두 얼굴은 한 군데만 다릅니다. 어디일까요?', options: fixed(DIFF.map((d) => d[0]), name), explain: ex.replace('오른쪽 ', flip ? '왼쪽 ' : '오른쪽 ') + ' 좌우는 화면에 놓인 두 얼굴을 말합니다.' };
     });
   });
   // 어느 쪽이 더 좋은가: 궁으로 견주기
+  // 마지막 칸이 true면 "흠으로 치는 쪽"을 묻는다(명궁은 원문이 좋게 본 것이 넓이가 아니라서).
   const BETTER = [
-    ['nose', 'gung1', '재백궁(코)', { tip: 2, wing: 2, nostril: 0 }, { tip: 0, nostril: 1 }, '截筒懸膽 千倉萬箱 · 莫教孔仰'],
-    ['gap', 'gung1', '명궁(인당)', { gap: 2 }, { gap: 0 }, '眉交者 身命早傾'],
-    ['browlen', 'gung1', '형제궁(눈썹)', { browLen: 2 }, { browLen: 0 }, '眉長過目 · 短促不足'],
-    ['chin', 'gung2', '노복궁(턱)', { chin: 2 }, { chin: 0 }, '頦圓豐滿 · 地閣尖斜'],
-    ['corner', 'shape', '입(출납관)', { corner: 1 }, { corner: -1 }, '口如仰月 · 覆破船'],
+    ['nose', 'gung1', '재백궁(코)', { tip: 2, wing: 2, nostril: 0 }, { tip: 0, nostril: 1 }, '截筒懸膽 千倉萬箱 · 莫教孔仰 主無隔宿之糧', '코끝이 둥글고 콧구멍이 가려진 쪽을 좋게 보고, 콧구멍이 들려 보이는 쪽을 흠으로 봅니다.'],
+    ['gap', 'gung1', '명궁(인당)', { gap: 2 }, { gap: 0 }, '眉交者 身命早傾', '두 눈썹이 맞붙을 듯한 쪽이 명궁의 흠입니다. 트여 있는 쪽은 흠이 아닐 뿐이고, 원문이 좋게 본 것은 넓이가 아니라 밝음입니다.', true],
+    ['browlen', 'gung1', '형제궁(눈썹)', { browLen: 2 }, { browLen: 0 }, '眉長過目 三四兄弟無刑 · 短促不足 則有分離孤獨', '눈썹이 눈보다 긴 쪽을 좋게 보고, 짧고 모자란 쪽을 흠으로 봅니다.'],
+    ['chin', 'gung2', '노복궁(턱)', { chin: 2 }, { chin: 0 }, '頦圓豐滿 侍立成群 · 地閣尖斜', '턱이 둥글고 풍만한 쪽을 좋게 보고, 뾰족한 쪽을 흠으로 봅니다.'],
+    ['corner', 'shape', '입(출납관)', { corner: 1 }, { corner: -1 }, '口如仰月上朝彎 · 口角渾如覆破船', '입꼬리가 위로 휜 앙월구를 좋게 보고, 처진 복선구를 흠으로 봅니다.'],
   ];
-  BETTER.forEach(([id, topic, name, good, bad, han]) => {
+  BETTER.forEach(([id, topic, name, good, bad, han, ko, askBad]) => {
     reg('pair:better:' + id, topic, 'pair', () => {
       const base = { brow: 'il', browThick: 2, eye: 1, mouth: 1 };
       const g = Object.assign({}, base, good), b = Object.assign({}, base, bad);
-      const left = rnd(2) === 0;
-      return { faces: left ? [g, b] : [b, g], prompt: `${name}만 놓고 보면, 원문이 더 좋게 치는 쪽은?`, options: fixed(['왼쪽', '오른쪽'], left ? '왼쪽' : '오른쪽'), explain: cite(han, '', topic === 'shape' ? SRC.mouth : SRC.gung) };
+      const left = rnd(2) === 0; // 좋은 쪽이 왼쪽 얼굴인지
+      const ansLeft = askBad ? !left : left;
+      return { faces: left ? [g, b] : [b, g], prompt: `${name}만 놓고 보면, 원문이 ${askBad ? '흠으로 치는' : '더 좋게 치는'} 쪽은?`, options: fixed(['왼쪽 얼굴', '오른쪽 얼굴'], ansLeft ? '왼쪽 얼굴' : '오른쪽 얼굴'), explain: cite(han, ko, topic === 'shape' ? SRC.mouth : SRC.gung) };
     });
   });
 
@@ -233,7 +235,7 @@
   const AGES = D.YUN.map((y) => y.age + '세');
   D.YUN.forEach((y) => {
     reg('yun:age:' + y.id, 'ohaeng', 'mcq', () => ({ prompt: `유년에서 ${y.label}${jo(y.label, '은', '는')} 몇 세 자리인가요?`, options: opts(y.age + '세', AGES, 5).sort((a, b) => parseInt(a.t) - parseInt(b.t)), explain: `${y.label}: ${y.age}세.` + (y.note ? ' ' + y.note + '.' : '') + ` <cite>${SRC.yun}</cite>` }));
-    reg('yun:map:' + y.id, 'ohaeng', 'map', () => ({ type: 'map', prompt: `유년 ${y.age}세의 자리를 눌러 보세요.`, accept: y.id === 'forehead' ? ['forehead', 'indang'] : y.region, label: y.age + '세', explain: `${y.age}세는 ${y.label}입니다.` + (y.note ? ' ' + y.note + '.' : '') + ` <cite>${SRC.yun}</cite>` }));
+    reg('yun:map:' + y.id, 'ohaeng', 'map', () => ({ type: 'map', prompt: `유년 ${y.age}세의 자리를 눌러 보세요.`, accept: y.region, label: y.age + '세', explain: `${y.age}세는 ${y.label}입니다.` + (y.note ? ' ' + y.note + '.' : '') + ` <cite>${SRC.yun}</cite>` }));
   });
 
   const ALL = Object.keys(Q);
@@ -253,7 +255,7 @@
     }
     return out;
   }
-  D.selfCheck = () => ({ keys: ALL, build, regions: Object.keys(regions(F.geom({}))) }); // 점검용
+  D.selfCheck = () => ({ keys: ALL, meta: META, build, regions: Object.keys(regions(F.geom({}))) }); // 점검용
   const dueKeys = () => Object.keys(S.miss).filter((k) => Q[k] && S.miss[k].due <= today());
 
   function record(key, ok) {
@@ -586,7 +588,7 @@
     };
     rd.readAsText(f);
   });
-  window.addEventListener('storage', (e) => { if (e.key === KEY && !V.quiz) { S = load(); R = S.draft || newDraft(); render(); } });
+  window.addEventListener('storage', (e) => { if (e.key === KEY && !V.quiz) { S = load(); Object.keys(S.miss).forEach((k) => { if (!Q[k]) delete S.miss[k]; }); R = S.draft || newDraft(); render(); } });
 
   document.getElementById('src').innerHTML = '<b>원문 출처</b><ul>' + D.SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('') + '</ul>';
   // 카카오톡 같은 앱 안 브라우저는 기록 창고가 따로라, 밖에서 열라고 알려 준다.
@@ -598,6 +600,7 @@
     el.hidden = false;
   })();
 
+  Object.keys(S.miss).forEach((k) => { if (!Q[k]) delete S.miss[k]; }); // 없어진 문제는 복습 목록에서 뺀다(개수가 헛세지 않게)
   S.opens = (S.opens || 0) + 1; save();
   render();
 })();
