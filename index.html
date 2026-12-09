@@ -7,6 +7,7 @@
 <meta name="description" content="옛 상서(相書) 원문으로 배우는 관상 공부. 하루 5분, 그림 얼굴로 눈을 훈련합니다.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4efe5">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="관상 공부">
 <meta property="og:description" content="옛 상서 원문으로 배우는 관상. 진단 10문제 → 여덟 과 → 눈 훈련. 기록은 내 기기에만 남습니다.">
@@ -19,15 +20,17 @@
 :root{--bg:#f4efe5;--card:#fffdf8;--ink:#2a2420;--mute:#7d7268;--line:#e3dac9;--acc:#a8432e;--acc2:#8c3523;--ok:#3d7a58;--okbg:#e7f1ea;--bad:#b23c2a;--badbg:#f8e6e1;--gold:#a9853a;
   --serif:"Nanum Myeongjo","AppleMyungjo","Apple SD Gothic Neo",serif;--sans:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
+button,a,label,.hit{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:rgba(244,239,229,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:rgba(244,239,229,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 header .wrap{display:flex;align-items:center;gap:24px;height:58px}
-.brand{font:700 21px var(--serif);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.brand{font:700 21px var(--serif);letter-spacing:.02em;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .brand i{width:26px;height:26px;border-radius:5px;background:var(--acc);color:#fff;font:700 15px var(--serif);display:grid;place-items:center;font-style:normal}
 nav{display:flex;gap:4px;margin-left:auto}
-nav button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mute);font-weight:600}
+nav button{border:0;background:none;padding:8px 16px;border-radius:999px;color:var(--mute);font-weight:600;white-space:nowrap}
 nav button.on{background:var(--ink);color:#fff}
 main{padding:26px 0 60px;min-height:70vh}
 h2{font:700 23px/1.35 var(--serif);margin:0 0 6px}
@@ -66,7 +69,9 @@ td:first-child{font-weight:700;white-space:nowrap}
 .cta{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 svg.face{display:block;width:100%;height:auto}
 .hit{fill:rgba(168,67,46,.10);stroke:rgba(168,67,46,.65);stroke-width:1.2;stroke-dasharray:3 2.5;cursor:pointer}
-.hit:hover{fill:rgba(168,67,46,.3)}
+@media(hover:hover){.hit:hover{fill:rgba(168,67,46,.3)}}
+.hit.pick{fill:rgba(168,67,46,.45);stroke:var(--acc);stroke-dasharray:none;stroke-width:2.4}
+.btn:disabled{opacity:.45;cursor:default}.confirm{margin-top:4px}
 .hit.dim{fill:rgba(42,36,32,.03);stroke:rgba(42,36,32,.22)}
 .hit.ok{fill:rgba(61,122,88,.4);stroke:var(--ok);stroke-dasharray:none;stroke-width:2}
 .hit.no{fill:rgba(178,60,42,.4);stroke:var(--bad);stroke-dasharray:none;stroke-width:2}
@@ -134,16 +139,26 @@ footer .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 @media(max-width:760px){
   header .wrap{gap:8px}nav button{padding:7px 11px}
   .hero{flex-direction:column;align-items:flex-start}.lessons{grid-template-columns:1fr}.topics{grid-template-columns:repeat(2,1fr)}
-  .qbody.two,.figmap,.readgrid{grid-template-columns:1fr}.qfig{max-width:300px;margin:0 auto}
+  .figmap,.readgrid{grid-template-columns:1fr}
+  /* 좁은 화면: 질문 → 얼굴 → 고르기 순서로 */
+  .quiz,.result{padding:16px 16px 22px}
+  .qbody.two{display:flex;flex-direction:column}.qbody.two .qmain{display:contents}
+  .qbody.two .prompt{order:-1}.qbody.two .qfig{width:100%;max-width:360px;margin:0 auto 14px}
+  .prompt{font-size:19px}.mapbox{padding:4px}
+  footer .link{padding:9px 6px}
   .readgrid aside{position:static;max-height:none}.mirror{max-width:240px;margin:0 auto}
   .gallery,.gallery.n5{grid-template-columns:repeat(2,1fr)}.gallery.n3{grid-template-columns:repeat(3,1fr)}
   .lessonv{padding:18px 16px}table{font-size:13.5px}
 }
+/* 손가락으로 쓰는 기기: 단축키 표시는 숨기고, 누르는 곳은 크게 */
+@media(pointer:coarse){kbd{display:none}.opt{padding:13px 14px}.chip{padding:8px 14px}.link{padding:9px 6px}.skip{padding:10px 16px}}
+@media(max-width:380px){.wrap{padding-left:14px;padding-right:14px}header .wrap{gap:6px}.brand{font-size:18px;gap:6px}.brand i{width:22px;height:22px;font-size:13px}nav{gap:0}nav button{padding:7px 9px;font-size:14.5px}}
+@media(max-width:300px){.brand span{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="brand"><i>相</i>관상 공부</div>
+  <div class="brand"><i>相</i><span>관상 공부</span></div>
   <nav>
     <button data-a="tab" data-tab="learn">배우기</button>
     <button data-a="tab" data-tab="train">훈련</button>

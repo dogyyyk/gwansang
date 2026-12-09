@@ -25,6 +25,8 @@
   // ── 저장 (답할 때마다 바로 저장) ──
   const blank = () => ({ v: 1, lessons: {}, stats: {}, miss: {}, readings: [], diag: null, days: {}, draft: null, session: null, opens: 0 });
   let storeOK = true; // 브라우저가 기록을 실제로 받아 주는지
+  // 손가락으로 쓰는 기기인지. 얼굴 지도 문제를 '고르고 → 확인' 두 단계로 바꾸는 데 쓴다.
+  const TOUCH = !!((window.matchMedia && matchMedia('(pointer:coarse)').matches) || ('ontouchstart' in window && navigator.maxTouchPoints > 0));
   function load() {
     try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return blank(); }
   }
@@ -346,11 +348,12 @@
     if (q.type === 'map') {
       const mark = {}, labels = {};
       if (a) { q.accept.forEach((r) => { mark[r] = 'ok'; }); labels[q.accept[0]] = q.label; if (!a.ok && !a.skip) mark[a.r] = 'no'; }
+      else if (z.pick) mark[z.pick] = 'pick';
       fig = `<div class="mapbox">${mapSvg(NEUTRAL, { act: a ? 'none' : 'hit', mark, labels: a ? labels : null })}</div>`;
     } else if (q.faces) fig = `<div class="pair">${q.faces.map((p, i) => `<figure>${F.svg(p)}<figcaption>${i ? '오른쪽' : '왼쪽'}</figcaption></figure>`).join('')}</div>`;
     else if (q.face) fig = `<div class="one">${F.svg(q.face, q.overlay === 'sam' && a ? samOverlay : '')}</div>`;
     let body = `<h2 class="prompt">${esc(q.prompt)}</h2>`;
-    if (q.type === 'map') body += a ? '' : '<p class="mute">얼굴에서 자리를 누르세요.</p>';
+    if (q.type === 'map') body += a ? '' : TOUCH ? `<p class="mute">얼굴에서 자리를 누른 뒤 아래 버튼으로 답하세요. 잘못 눌렀으면 다시 누르면 됩니다.</p><button class="btn pri confirm" data-a="confirm" ${z.pick ? '' : 'disabled'}>${z.pick ? '이 자리로 답하기' : '자리를 먼저 누르세요'}</button>` : '<p class="mute">얼굴에서 자리를 누르세요.</p>';
     else body += `<div class="opts">${q.options.map((o, i) => `<button class="opt ${a ? (o.ok ? 'ok' : a.i === i ? 'no' : 'off') : ''}" data-a="ans" data-i="${i}" ${a ? 'disabled' : ''}><kbd>${i + 1}</kbd>${esc(o.t)}</button>`).join('')}</div>`;
     if (!a) body += '<div class="skiprow"><button class="skip" data-a="skip">모르겠다 <kbd>0</kbd></button><span class="mute">찍어서 맞히면 복습에서 빠집니다. 모르면 이쪽이 낫습니다.</span></div>';
     if (a) {
@@ -462,7 +465,10 @@
     const right = q.type === 'map' ? q.label + ' = ' + D.REGION[q.accept[0]].name : q.options.find((o) => o.ok).t;
     z.res.push({ key: q.key, ok: a.ok, skip: !!a.skip, prompt: q.prompt, right });
     S.session = snap(z);
+    z.pick = null;
     record(q.key, a.ok); render();
+    // 좁은 화면에서는 풀이와 '다음'이 화면 밖일 수 있어 보이는 곳까지만 내린다.
+    try { const n = document.querySelector('.next'); if (n && window.innerWidth <= 760) n.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 오래된 브라우저는 그냥 둔다 */ }
   }
   function finish() {
     const z = V.quiz, all = z.res.every((r) => r.ok);
@@ -495,12 +501,13 @@
       startQuiz(keys, `${l.n}과 확인`, 'check', { lessonId: l.id, lessonTitle: l.title });
     },
     ans: (d) => { const i = +d.i; answer({ i, ok: !!V.quiz.q.options[i].ok }); },
-    hit: (d) => answer({ r: d.r, ok: V.quiz.q.accept.includes(d.r) }),
+    hit: (d) => { const z = V.quiz; if (!z || z.ans) return; if (TOUCH) { z.pick = d.r; render(); } else answer({ r: d.r, ok: z.q.accept.includes(d.r) }); },
+    confirm: () => { const z = V.quiz; if (!z || z.ans || !z.pick) return; answer({ r: z.pick, ok: z.q.accept.includes(z.pick) }); },
     skip: () => answer({ skip: true, ok: false }), // 모르겠다: 틀린 것과 똑같이 복습에 들어간다
     next: () => {
       const z = V.quiz; if (!z.ans) return;
       if (z.i + 1 >= z.keys.length) return finish();
-      z.i++; z.q = build(z.keys[z.i]); z.ans = null; render(); window.scrollTo(0, 0);
+      z.i++; z.q = build(z.keys[z.i]); z.ans = null; z.pick = null; render(); window.scrollTo(0, 0);
     },
     retry: () => { const z = V.quiz; startQuiz(z.res.filter((r) => !r.ok).map((r) => r.key), '틀린 것 다시', z.kind, { lessonId: z.lessonId, lessonTitle: z.lessonTitle, isRetry: true }); },
     resume: () => {
@@ -534,7 +541,23 @@
   };
 
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-a]'); if (!el) return;
+    const el = e.target.closest('[data-a]');
+    if (!el) {
+      const z = V.quiz, svg = TOUCH && z && !z.ans && !V.done && z.q.type === 'map' && e.target.closest ? e.target.closest('.mapbox svg') : null;
+      if (svg && svg.createSVGPoint && svg.getScreenCTM) {
+        const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+        const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+        let best = null, bd = 14; // 그림 단위로 14 안쪽(손가락 반 마디쯤)까지만 받아 준다
+        svg.querySelectorAll('.hit').forEach((h) => {
+          const rx = +h.getAttribute('rx'), ry = +h.getAttribute('ry');
+          const k = Math.sqrt(Math.pow((p.x - h.getAttribute('cx')) / rx, 2) + Math.pow((p.y - h.getAttribute('cy')) / ry, 2));
+          const d = (k - 1) * Math.min(rx, ry);
+          if (d < bd) { bd = d; best = h.dataset.r; }
+        });
+        if (best) ACT.hit({ r: best });
+      }
+      return;
+    }
     const fn = ACT[el.dataset.a]; if (fn) fn(el.dataset);
   });
   document.addEventListener('input', (e) => {
